@@ -14,7 +14,6 @@
 ## Структура
 
 ansible-nginx-deploy/
-├── .gitignore
 ├── site.yml
 └── templates/
     ├── nginx.conf.j2
