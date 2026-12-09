@@ -1,0 +1,13 @@
+---
+- name: Configure memory
+  hosts: web1
+  become: true
+
+  tasks:
+    - name: Create memory config
+      template:
+        src: templates/pg-memory.conf.j2
+        dest: /etc/postgresql-memory.conf
+        owner: root
+        group: root
+        mode: '0644'
