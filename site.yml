@@ -1,11 +1,7 @@
 ---
 - name: Deploy website
-  hosts: all
+  hosts: webservers
   become: true
-  vars:
-    app_name: newsite
-    root_dir: /var/www/newsite
-    nginx_port: 8082
 
   tasks:
     - name: Install Nginx
