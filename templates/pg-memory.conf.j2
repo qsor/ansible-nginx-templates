@@ -1,0 +1,3 @@
+shared_buffers = {{ ansible_facts['memtotal_mb'] // 4 }}MB
+work_mem = {{ ansible_facts['memtotal_mb'] // 32 }}MB
+maintenance_work_mem = {{ ansible_facts['memtotal_mb'] // 16 }}MB
