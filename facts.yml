@@ -1,0 +1,13 @@
+---
+- name: Show facts
+  hosts: web1
+  gather_facts: true
+
+  tasks:
+    - name: Show memory
+      debug:
+        var: ansible_facts['memtotal_mb']
+
+    - name: Show distribution
+      debug:
+        var: ansible_facts['distribution']
