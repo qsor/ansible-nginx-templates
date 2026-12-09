@@ -46,6 +46,7 @@
       tags: config
       notify: Reload nginx config
 
+
     - name: Enable site
       file:
         src: /etc/nginx/sites-available/{{ app_name }}
