@@ -1,0 +1,11 @@
+---
+- name: Inspect variables
+  hosts: webservers
+  gather_facts: false
+  vars:
+    nginx_port: 9000
+
+  tasks:
+    - name: Show nginx_port
+      debug:
+        msg: "nginx_port = {{ nginx_port }}"
