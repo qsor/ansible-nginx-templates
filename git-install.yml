@@ -1,0 +1,26 @@
+---
+- name: Install Git
+  hosts: all
+  become: true
+
+  vars:
+    show_details: true
+
+  tasks:
+    - name: Install Git on Debian
+      apt:
+        name: git
+        state: present
+        update_cache: true
+      when: ansible_facts['os_family'] == "Debian"
+
+    - name: Install Git on RedHat
+      dnf:
+        name: git
+        state: present
+      when: ansible_facts['os_family'] == "RedHat"
+
+    - name: Show distribution details
+      debug:
+        msg: "Дистрибутив: {{ ansible_facts['distribution'] }}"
+      when: show_details
