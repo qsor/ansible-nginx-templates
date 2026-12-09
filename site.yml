@@ -8,6 +8,20 @@
     nginx_port: 8082
 
   tasks:
+    - name: Install Nginx
+      apt:
+        name: nginx
+        state: present
+        update_cache: true
+      tags: package
+
+    - name: Start Nginx service
+      service:
+        name: nginx
+        state: started
+        enabled: true
+      tags: package
+
     - name: Create site directory
       file:
         path: "{{ root_dir }}"
@@ -15,6 +29,7 @@
         owner: www-data
         group: www-data
         mode: '0755'
+      tags: config
 
     - name: Deploy HTML page
       template:
@@ -23,6 +38,7 @@
         owner: www-data
         group: www-data
         mode: '0644'
+      tags: config
 
     - name: Deploy Nginx config
       template:
@@ -31,6 +47,7 @@
         owner: root
         group: root
         mode: '0644'
+      tags: config
       notify: Reload nginx config
 
     - name: Enable site
@@ -38,13 +55,7 @@
         src: /etc/nginx/sites-available/{{ app_name }}
         dest: /etc/nginx/sites-enabled/{{ app_name }}
         state: link
-
-    - name: Flush handlers
-      ansible.builtin.meta: flush_handlers
-
-    - name: Post reload message
-      debug:
-        msg: "Конфигурация применена"
+      tags: config
 
   handlers:
     - name: Reload nginx config
