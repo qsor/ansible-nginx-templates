@@ -3,9 +3,9 @@
   hosts: all
   become: true
   vars:
-    app_name: mysite
-    root_dir: /var/www/mysite
-    nginx_port: 8080
+    app_name: newsite
+    root_dir: /var/www/newsite
+    nginx_port: 8082
 
   tasks:
     - name: Create site directory
@@ -31,6 +31,7 @@
         owner: root
         group: root
         mode: '0644'
+      notify: Reload nginx config
 
     - name: Enable site
       file:
@@ -38,7 +39,15 @@
         dest: /etc/nginx/sites-enabled/{{ app_name }}
         state: link
 
-    - name: Reload Nginx
+    - name: Flush handlers
+      ansible.builtin.meta: flush_handlers
+
+    - name: Post reload message
+      debug:
+        msg: "Конфигурация применена"
+
+  handlers:
+    - name: Reload nginx config
       service:
         name: nginx
         state: reloaded
