@@ -133,5 +133,3 @@ ssh -L 8080:localhost:8080 user@web2
 
 ---
 
-## ✍ Автор
-* GitHub Profile: [@qsor](https://github.com)
